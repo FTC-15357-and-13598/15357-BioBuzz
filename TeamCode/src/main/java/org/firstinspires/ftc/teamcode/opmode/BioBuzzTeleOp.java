@@ -51,7 +51,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.robomossystem.*;
 import org.firstinspires.ftc.teamcode.utility.*;
 
-@TeleOp(name="BioBUzz Teleop", group="BioBuzz")
+@TeleOp(name="BioBuzz Teleop", group="BioBuzz")
 
 
 public class BioBuzzTeleOp extends LinearOpMode {
@@ -63,10 +63,7 @@ public class BioBuzzTeleOp extends LinearOpMode {
     //get instance of intake
     private Intake intake = new Intake(this);
 
-    public String specimenPosition = null;
     boolean dummy;
-    /*TODO read alliance from singleton set by auton*/
-    String alliance = null;
     // Variables for drivetrain
     double xComponent = 0;
     double yComponent = 0;
@@ -85,24 +82,6 @@ public class BioBuzzTeleOp extends LinearOpMode {
         intake.init();
         //Initialize Drivetrain
         drivetrain.initialize();
-        // Get allaince from start info
-        //alliance= allianceData.allianceInstance().getAlliance();
-        alliance = "Blue"; //Force to blue for now
-
-        //Ask operator which alliance they are on
-        while (alliance == null) {
-            if (gamepad1.b) {
-                alliance = "Red";
-            }
-            if (gamepad1.x) {
-                alliance = "Blue";
-            }
-            telemetry.addLine("Please Select which Alliance");
-            telemetry.addLine("Press B for Red and X for Blue");
-            telemetry.update();
-        }
-        telemetry.addData("Selected Alliance", alliance);
-        telemetry.update();
 
 
         waitForStart();
@@ -127,7 +106,12 @@ public class BioBuzzTeleOp extends LinearOpMode {
             } else if (gamepad2.aWasReleased()) {
                 shooter.stop_shooting();
             }
-
+            //run sequence on right bumper
+            if (gamepad2.right_bumper) {
+                shooter.runSequencer();
+            } else if (gamepad1.rightBumperWasReleased()) {
+                shooter.stopSequencer();
+            }
             //run intake on left bumper
             if (gamepad1.left_bumper) {
                 intake.runIntake();
@@ -164,20 +148,15 @@ public class BioBuzzTeleOp extends LinearOpMode {
             right trigger to to create a "Turbo" mode while allowing the driver to release
             the trigger and slow the robot down giving more control for small moves. a
              */
-                double speedfact = 0.5;
+                double speedfact = 0.4;
                 //If trigger pulled set speed factor to higher value
                 if (gamepad1.right_trigger > 0.1) {
-                    speedfact = 1;
+                    speedfact = 0.8;
                 }
 
                 //Determine X and Y values to send to drivetrain based on Alliance
-                if (alliance == "Blue") {
                     xComponent = -gamepad1.left_stick_x;
                     yComponent = gamepad1.left_stick_y;
-                } else {
-                    xComponent = gamepad1.left_stick_y * -1;
-                    yComponent = gamepad1.left_stick_x * -1;
-                }
                 //Call Field Centric void in drivetrain.
                 //Commented out field centric
                 // TODO Uncomment the below line to go back to robot FC, but then comment the moveRobot line
