@@ -33,19 +33,19 @@ public class Constants {
         // Position Tuning constants
         // TODO Tune gains and accels for robot. Currnently moves in an odd rhomboid way.
 
-        public static final double X_GAIN          = -0.09;    // Strength of axial position control
+        public static final double X_GAIN          = -0.06;    // Strength of axial position control
         public static final double X_ACCEL         = 1000;  //previously 50   // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
         public static final double X_TOLERANCE     = 1.5;     // Controller is is "inPosition" if position error is < +/- this amount
         public static final double X_DEADBAND      = 0.2;     // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
         public static final double X_MAX_AUTO      = 0.9;     // "default" Maximum Axial power limit during autonomous
 
-        public static final double Y_GAIN         = -0.09;    // Strength of lateral position control
+        public static final double Y_GAIN         = -0.06;    // Strength of lateral position control
         public static final double Y_ACCEL        = 1000;  //previously 50   // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
         public static final double Y_TOLERANCE    = 1.5;     // Controller is is "inPosition" if position error is < +/- this amount
         public static final double Y_DEADBAND     = 0.2;     // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
         public static final double Y_MAX_AUTO     = 0.9;     // "default" Maximum Lateral power limit during autonomous
 
-        public static final double HEADING_GAIN            = 0.09;    // Strength of Yaw position control
+        public static final double HEADING_GAIN            = 0.05;    // Strength of Yaw position control
         public static final double HEADING_ACCEL           = 1000;  //previously 50   // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
         public static final double HEADING_TOLERANCE       = 3.0;     // Controller is is "inPosition" if position error is < +/- this amount
         public static final double HEADING_DEADBAND        = 0.5;    // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
@@ -76,7 +76,7 @@ public class Constants {
         public static final String seqMotor = "Sequencer";
         public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
-        public static final double shootPower         =0.47;
+        public static final double shootPower         =0.485;
         public static final double shooterBackUpPower =-0.2;
         public static final int shootLimit = 1120;
         public static final int shootLimitHigh = 1500;

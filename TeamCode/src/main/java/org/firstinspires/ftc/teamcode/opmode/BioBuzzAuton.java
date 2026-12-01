@@ -192,8 +192,8 @@ public class BioBuzzAuton extends LinearOpMode {
                 case 9: //go park
                     shooter.stopShooter();
                     intake.stopIntake();
-                    drivetrain.gotoPosition(126,56,-90,0.3,.5);
-                    drivetrain.gotoPosition(116,36,-90,0.3,.5);
+                    drivetrain.gotoPosition(126,56,-90,0.3,.0);
+                    drivetrain.gotoPosition(116,36,-90,0.3,.0);
                     drivetrain.gotoPosition(52,14,-90,0.3,.5);
                     step = 200;
                     break;  //every one must have break
