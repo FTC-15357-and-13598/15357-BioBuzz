@@ -50,6 +50,8 @@ public class BioBuzzAuton extends LinearOpMode {
     private Shooter shooter = new Shooter(this);
     //get instance of intake
     private Intake intake = new Intake(this);
+
+    private vision vision = new vision(this);
     //create wait timer
     private ElapsedTime waitTimer = new ElapsedTime();
 
@@ -57,6 +59,8 @@ public class BioBuzzAuton extends LinearOpMode {
 
         int startingPosition =0; // will prompt for starting position between 1 and 3
         int step = 0; // current step auton
+    String alliance = null;
+
 
     @Override
     public void runOpMode() {
@@ -67,6 +71,16 @@ public class BioBuzzAuton extends LinearOpMode {
          * important later! Don't initialize motors or IMU, they are part of the drivetrain.
          */
 
+        //ask operater alliance thing
+        while (alliance == null){
+            if (gamepad1.b) {alliance = "Red";}
+            if (gamepad1.x) {alliance="Blue";}
+            telemetry.addLine("Please select which alliance");
+            telemetry.addLine("Press X for blue");
+            telemetry.addLine("Press B for red too ");
+            telemetry.update();
+
+        }
 
         //Ask Operator which starting position the Robot is in
         while (startingPosition==0){
@@ -91,6 +105,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
 
         telemetry.addData("Starting Position", startingPosition);
+        telemetry.addData("selected alliance", alliance);
         telemetry.update();
 
         //Initialize subsystems
@@ -99,6 +114,7 @@ public class BioBuzzAuton extends LinearOpMode {
         shooter.init();
         //initialize intake
         intake.init();
+        vision.init();
 
         waitForStart();
 
@@ -269,7 +285,7 @@ public class BioBuzzAuton extends LinearOpMode {
                     break;  //every one must have break
 
                 case 81: //wait for timer to be 15 seconds
-                    if (waitTimer.seconds() > 15.0){
+                    if (vision.hasCell(alliance)){
                         step =82;
                     }
                     break;  //every one must have break
@@ -349,6 +365,7 @@ public class BioBuzzAuton extends LinearOpMode {
         telemetry.addData("step",step);
         telemetry.update();
         }
+        vision.stoplimeLight();
     }
     //Put any super-system type voids here
     //TODO add timers in place of sleep
