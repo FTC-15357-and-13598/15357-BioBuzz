@@ -4,7 +4,6 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
-import com.qualcomm.robotcore.hardware.Servo;
 
 public class Constants {
     // Create subclasses for the Drivetrain and each control item such as servos and motors.
@@ -78,11 +77,13 @@ public class Constants {
 
         public static final double shootPower         =0.485;
         public static final double shooterBackUpPower =-0.2;
-        public static final int shootLimit = 1120;
+        public static int shootLimit = (int) (shootPower * 2375);
         public static final int shootLimitHigh = 1500;
 
         public static final double seqPwr          =0.3 ;
         public static final double seqReversePwr       =-0.2;
+        public static final String colorID = "sensor_color";
+        public static final double triggerDistance = 4.0;
 
     }
 
