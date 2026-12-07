@@ -77,8 +77,8 @@ public class Constants {
 
         public static final double shootPower         =0.485;
         public static final double shooterBackUpPower =-0.2;
-        public static int shootLimit = (int) (shootPower * 2375);
-        public static final int shootLimitHigh = 1500;
+        public static int shootLimit = (int) (shootPower * 2380);
+        public static final int shootLimitHigh = (int) (shootPower * 2485);
 
         public static final double seqPwr          =0.3 ;
         public static final double seqReversePwr       =-0.2;
