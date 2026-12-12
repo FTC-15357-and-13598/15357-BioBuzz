@@ -75,15 +75,15 @@ public class Constants {
         public static final String seqMotor = "Sequencer";
         public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
-        public static final double shootPower         =0.485;
+        public static final double shootPower         =0.487;
         public static final double shooterBackUpPower =-0.2;
-        public static int shootLimit = (int) (shootPower * 2380);
+        public static int shootLimit = (int) (shootPower * 2360);
         public static final int shootLimitHigh = (int) (shootPower * 2485);
 
         public static final double seqPwr          =0.3 ;
         public static final double seqReversePwr       =-0.2;
         public static final String colorID = "sensor_color";
-        public static final double triggerDistance = 4.0;
+        public static final double triggerDistance = 6.5    ;
 
     }
 

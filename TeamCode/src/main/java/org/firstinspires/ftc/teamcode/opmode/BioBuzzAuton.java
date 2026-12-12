@@ -288,6 +288,11 @@ public class BioBuzzAuton extends LinearOpMode {
                     if (vision.hasCell(alliance)){
                         step =82;
                     }
+
+                    if (waitTimer.seconds() > 23.0){
+                        step = 90;
+                    }
+
                     break;  //every one must have break
 
                 case 82: //first position 1
