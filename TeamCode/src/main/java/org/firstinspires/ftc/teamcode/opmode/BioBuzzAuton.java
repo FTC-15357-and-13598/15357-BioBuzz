@@ -140,72 +140,30 @@ public class BioBuzzAuton extends LinearOpMode {
 
 //steps for auton
             switch (step) {
-                case 1: //first position 1
-                    shooter.shoot();
+                case 1: //start shooter
+                    shooter.runShooter();
                     waitTimer.reset();
-                    if (shooter.pollenDropped) {
+                    if (shooter.shootAtSpd) {
                         step = 2;
                     }
                     break;  //every one must have break
-                case 2: //first pollen gone
+
+                case 2: //start shooting
                     shooter.shoot();
-                    if (!shooter.shootAtSpd) {
+                    if (waitTimer.seconds() >2.0) {
                         step = 3;
                     }
                     break;  //every one must have break
-                case 3: //waiting to shoot second ball
+
+                case 3: //start intake
                     shooter.shoot();
-                    if (shooter.pollenDropped) {
+                    intake.runIntake();
+                    if (waitTimer.seconds()> 5.0) {
                         step = 4;
                     }
                     break;  //every one must have break
 
-                case 4: //second pollen gone
-                    shooter.shoot();
-                    intake.runIntake();
-                    if (!shooter.shootAtSpd) {
-                        step = 5;
-                    }
-                    if (waitTimer.seconds()> 15.0){
-                        step = 9;
-                    }
-                    break;  //every one must have break
-                case 5: //waiting to shoot third ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 6;
-                    }
-                    break;  //every one must have break
-                case 6: //third pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 7;
-                    }
-
-                    if (waitTimer.seconds()> 15.0){
-                        step = 9;
-                    }
-                    break;  //every one must have break
-
-                case 7: //waiting to shoot fourth ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 8;
-                    }
-                    break;  //every one must have break
-
-                case 8: //fourth pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 9;
-                    }
-
-                    if (waitTimer.seconds()> 15.0){
-                        step = 9;
-                    }
-                    break;  //every one must have break
-
-                case 9: //go park
+                case 4 : //go park
                     shooter.stopShooter();
                     intake.stopIntake();
                     drivetrain.gotoPosition(126,56,-90,0.3,.0);
@@ -214,64 +172,30 @@ public class BioBuzzAuton extends LinearOpMode {
                     step = 200;
                     break;  //every one must have break
 
-                case 40: //first position 1
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                    step = 41;
+                case 40: //start shooter
+                    shooter.runShooter();
+                    waitTimer.reset();
+                    if (shooter.shootAtSpd) {
+                        step = 41;
                     }
                 break;  //every one must have break
 
-                case 41: //first pollen gone
+                case 41: //start shooting
                     shooter.shoot();
-                    if (!shooter.shootAtSpd) {
+                    if (waitTimer.seconds() >2.0) {
                         step = 42;
                     }
                     break;  //every one must have break
 
-                case 42: //waiting to shoot second ball
+                case 42: //start intake
                     shooter.shoot();
-                    if (shooter.pollenDropped) {
+                    intake.runIntake();
+                    if (waitTimer.seconds()> 5.0) {
                         step = 43;
                     }
                     break;  //every one must have break
 
-                case 43: //second pollen gone
-                    shooter.shoot();
-                    intake.runIntake();
-                    if (!shooter.shootAtSpd) {
-                        step = 44;
-                    }
-                    break;  //every one must have break
-
-                case 44: //waiting to shoot third ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 45;
-                    }
-                    break;  //every one must have break
-
-                case 45: //third pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 46;
-                    }
-                    break;  //every one must have break
-
-                case 46: //waiting to shoot fourth ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 47;
-                    }
-                    break;  //every one must have break
-
-                case 47: //fourth pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 48;
-                    }
-                    break;  //every one must have break
-
-                case 48: //go park
+                case 43: //go park
                     shooter.stopShooter();
                     intake.stopIntake();
                     drivetrain.gotoPosition(80,36,-90,0.3,.0);
@@ -284,75 +208,38 @@ public class BioBuzzAuton extends LinearOpMode {
                     step=81;
                     break;  //every one must have break
 
-                case 81: //wait for timer to be 15 seconds
+                case 81: //wait for tip or time to park
                     if (vision.hasCell(alliance)){
                         step =82;
-                    }
-
-                    if (waitTimer.seconds() > 23.0){
-                        step = 90;
-                    }
-
-                    break;  //every one must have break
-
-                case 82: //first position 1
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 83;
-                    }
-                    break;  //every one must have break
-
-                case 83: //first pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 84;
-                    }
-                    break;  //every one must have break
-
-                case 84: //waiting to shoot second ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
+                        waitTimer.reset();
+                    } else if (waitTimer.seconds() > 23.0){
                         step = 85;
                     }
                     break;  //every one must have break
 
-                case 85: //second pollen gone
+                case 82: // start shooter
+                    shooter.runShooter();
+                    if (shooter.shootAtSpd){
+                        step =83;
+                    }
+                    break; // every one must have a break
+
+                case 83: //start shooting
+                    shooter.shoot();
+                    if (waitTimer.seconds() >2.0) {
+                        step = 84;
+                    }
+                    break;  //every one must have break
+
+                case 84: //start intake
                     shooter.shoot();
                     intake.runIntake();
-                    if (!shooter.shootAtSpd) {
-                        step = 86;
+                    if (waitTimer.seconds()> 7.0) {
+                        step = 85;
                     }
                     break;  //every one must have break
 
-                case 86: //waiting to shoot third ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 87;
-                    }
-                    break;  //every one must have break
-
-                case 87: //third pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 88;
-                    }
-                    break;  //every one must have break
-
-                case 88: //waiting to shoot fourth ball
-                    shooter.shoot();
-                    if (shooter.pollenDropped) {
-                        step = 89;
-                    }
-                    break;  //every one must have break
-
-                case 89: //fourth pollen gone
-                    shooter.shoot();
-                    if (!shooter.shootAtSpd) {
-                        step = 90;
-                    }
-                    break;  //every one must have break
-
-                case 90: //go park
+                case 85: //go park
                     shooter.stopShooter();
                     intake.stopIntake();
                     drivetrain.gotoPosition(20,63,90,0.3,.0);
